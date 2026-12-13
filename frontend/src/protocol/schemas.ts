@@ -3,7 +3,7 @@ import { ResponseType } from "./messages";
 
 // Zod schemas for every inbound frame. These are the single source of truth for
 // response shapes - `types.ts` infers its response types from here. Field shapes
-// mirror the `proto::`/`json::` encoders in ax_socket.cpp exactly.
+// mirror the `proto::`/`json::` encoders in the agent socket exactly.
 
 // Addresses always arrive as lowercase, unpadded hex strings ("0x%llx").
 const hexAddr = z.string().regex(/^0x[0-9a-f]+$/);

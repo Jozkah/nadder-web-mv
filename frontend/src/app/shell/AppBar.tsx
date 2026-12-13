@@ -15,7 +15,7 @@ import { bandIdleInk } from "./skin";
 import { navSkin } from "./skin/store";
 import { AppearanceDialog } from "./Appearance";
 
-// The panel's header, as the islands menu draws it in its Panel layout (screen.cpp panel_nav): the
+// The panel's header, as the islands menu draws it in its Panel layout: the
 // target at the left end where the menu has its user, the tab band in the middle with the brand's
 // emblem leading it, and 32 px round buttons from the right where the menu has its bell and save.
 // It also registers the global chrome shortcuts once for the whole app.

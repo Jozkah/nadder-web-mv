@@ -1,4 +1,4 @@
-// The custom image skin (draw.cpp image_skin): the picture scaled to the band's height, its right edge on
+// The custom image skin: the picture scaled to the band's height, its right edge on
 // the band's right end, over the base colour; then folded like the scenes, tame on the left and only under
 // the higher ceiling at the right end. `frame` is the picture already scaled to the band's height (the
 // browser's resampler stands in for the renderer's box filter), straight (not premultiplied) RGBA.

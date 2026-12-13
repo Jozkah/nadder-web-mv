@@ -1,4 +1,4 @@
-// The nav skins' shared pieces, ported from the islands renderer (loader/ui/src/islands/draw.cpp): the skin
+// The nav skins' shared pieces, ported from the islands renderer: the skin
 // model and its presets, the noise and caches the skins are built from, the brush helpers they paint with
 // (splat, petal, stamp, streak, ring, glint), the shapes (sd_*), and the fold that keeps a band dark under
 // the tab labels. Each mirrors the C++ step for step.
@@ -38,7 +38,7 @@ export interface SkinPreset {
 
 const p = (name: string, style: SkinStyle, a: Rgb, b: Rgb, c: Rgb): SkinPreset => ({ name, style, stops: [a, b, c] });
 
-// skin_presets (draw.cpp), in order.
+// The renderer's skin presets, in order.
 export const SKIN_PRESETS: readonly SkinPreset[] = [
     p("None", "none", [0, 0, 0], [128, 128, 128], [255, 255, 255]),
     p("Stone", "marble", [0, 0, 0], [128, 128, 128], [255, 255, 255]),
@@ -172,7 +172,7 @@ export function bandTint(k: NavSkin): Rgb | null {
     return [clamp(c[0], 0, 1), clamp(c[1], 0, 1), clamp(c[2], 0, 1)];
 }
 
-// The idle tab label on the band (screen.cpp: white mixed .36 towards the band's tint), as CSS.
+// The idle tab label on the band (white mixed .36 towards the band's tint), as CSS.
 export function bandIdleInk(k: NavSkin): string {
     const t = bandTint(k);
     if (!t) return "color-mix(in srgb, #ffffff 64%, var(--raised))";

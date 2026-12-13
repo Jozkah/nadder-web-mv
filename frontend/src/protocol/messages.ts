@@ -89,7 +89,7 @@ export function findMethodLabel(method: number): string {
     return findMethodLabels[method] ?? `method ${method}`;
 }
 
-// Mirror of proto::error_code in ax_socket.cpp.
+// Mirror of the agent socket's error codes.
 export const ErrorCode = {
     Success: 0,
     UnknownType: 1000,

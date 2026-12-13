@@ -1,4 +1,4 @@
-// The marble (draw.cpp marble_value, marble_cache_for and marble()'s stone path): smoky veins on near
+// The marble: smoky veins on near
 // black stone that flow, swirl and catch a passing light, through the skin's colour ramp. The neutral
 // skin (Stone at intensity 1) is drawn in plain greys, untouched by the fold.
 

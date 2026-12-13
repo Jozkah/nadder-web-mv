@@ -1,4 +1,4 @@
-// The scenes (draw.cpp scene()): galaxy, neon, petals, embers, tide. The sky (or water) first, folded under
+// The scenes: galaxy, neon, petals, embers, tide. The sky (or water) first, folded under
 // the label ceiling, then what moves over it. Every motion runs a whole number of times per loop.
 
 import { type Buf, type NavSkin, type Rgb, PI, WHITE, clamp, fract, gradientCacheFor, hash, mix, petal, put, splat, sq, tame } from "./core";

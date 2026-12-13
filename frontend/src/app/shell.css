@@ -1,10 +1,10 @@
 /* ============================================================================
    Nadder Memory Viewer — shell frame (the islands menu's Panel layout)
 
-   Mirrors the loader's in-game menu with settings::layout = Panel
-   (loader/ui/src/islands/screen.cpp): one raised panel, 34 px corners and
-   16 px padding, holds the header (panel_nav), the sub nav centred under it
-   (subnav_draw's panel branch), and the group cards in columns 16 px apart
+   Mirrors the loader's in-game menu with the Panel layout:
+   one raised panel, 34 px corners and
+   16 px padding, holds the header, the sub nav centred under it,
+   and the group cards in columns 16 px apart
    (group_card). The badge (screen::badge) docks under the panel's right end,
    16 px off it, as the menu's containers dock to the panel's edges.
 
@@ -114,7 +114,7 @@
 
 /* Popover menus (Session / More) ------------------------------------------ */
 
-/* An islands popup (rows.cpp popup_window / menu_popup): the card's fill, its edge, 12 px corners;
+/* An islands popup: the card's fill, its edge, 12 px corners;
    rows 24 apart, 22 tall, 6 px in with 6 px corners, lit in the hover fill, labels brighten. */
 .menu-pop {
     position: absolute;
@@ -361,7 +361,7 @@
     gap: 7px;
     height: 32px;
     padding: 0 13px;
-    /* The idle label: white mixed towards the skin's tint (screen.cpp), set on the band per skin. */
+    /* The idle label: white mixed towards the skin's tint, set on the band per skin. */
     color: var(--band-idle, #b1babe);
     background: transparent;
     border: none;
@@ -455,7 +455,7 @@
 .sidebar-section + .sidebar-section {
     margin-top: 4px;
 }
-/* A list heading (rows.cpp list, r.header): 12 semibold in the label ink 4 px in, a rule in the
+/* A list heading: 12 semibold in the label ink 4 px in, a rule in the
    edge colour 14 px after it to the row's end. */
 .sidebar-section-head {
     display: flex;
@@ -491,7 +491,7 @@
     color: var(--ink);
     background: var(--raised);
 }
-/* A list row (rows.cpp list): a 32 px slot, lit 2 px in (28 tall, 8 px corners) in the raised fill
+/* A list row: a 32 px slot, lit 2 px in (28 tall, 8 px corners) in the raised fill
    when picked or under the mouse; the glyph 14 px centred 15 in, muted (the accent when picked);
    the label 30 in, 13 medium, label ink (bright when picked). */
 .sidebar-row {
@@ -673,7 +673,7 @@
     display: none;
 }
 
-/* A rows panel (rows.cpp rows_panel): an islands popup, its title 14 semibold 12 px in. */
+/* A rows panel: an islands popup, its title 14 semibold 12 px in. */
 .status-pop {
     position: absolute;
     right: 0;

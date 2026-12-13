@@ -1,4 +1,4 @@
-// The gradient skins (draw.cpp gradient()): aura and grain are soft glows drifting over the base colour (grain
+// The gradient skins: aura and grain are soft glows drifting over the base colour (grain
 // with a fine speckle on top); mesh is the three colours folded into each other along slow waves.
 
 import { type NavSkin, type Rgb, PI, clamp, gradientCacheFor, mix, put, sq, tame } from "./core";

@@ -2,7 +2,7 @@ import type { z } from "zod";
 import type * as s from "./schemas";
 
 // Request payloads (the fields beyond the {type, id} envelope, which AxClient adds).
-// These mirror the `requests::*::parse` structs in ax_socket.cpp.
+// These mirror the `requests::*::parse` structs in the agent socket.
 //
 // Encoding rules from the C++:
 //   - address fields accept a hex string OR a number; we always send hex strings.

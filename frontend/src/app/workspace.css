@@ -154,7 +154,7 @@ body.ws-resizing * {
     }
 }
 
-/* Tab strip: the panel's sub nav (screen.cpp subnav_draw, panel branch). A segmented control 34
+/* Tab strip: the panel's sub nav. A segmented control 34
    tall in the raised fill with the edge round it, centred under the header (over the whole panel,
    so it moves left by half the sidebar's column); segments as wide as their label plus 28 (84 at
    the least), 3 px in, 28 tall; the picked one a pane of glass, its label bright; hover lifts the
@@ -516,7 +516,7 @@ body.ws-resizing * {
     justify-content: center;
     gap: 8px;
 }
-/* Islands buttons (rows.cpp button_shape): pills 30 tall in the raised fill, a 14 px glyph 7 px
+/* Islands buttons: pills 30 tall in the raised fill, a 14 px glyph 7 px
    before a 13 px medium label in the label ink; hover lifts the fill. */
 .ws-empty-btn {
     display: inline-flex;

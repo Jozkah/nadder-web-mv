@@ -8,7 +8,7 @@ import { type NavSkin, SKIN_PRESETS, SKIN_STYLES, STYLE_LABELS, applyPreset, ban
 import "./appearance.css";
 import { navSkin, parseStop, restoreSkinImage, setNavSkin, setSkinImage, skinImage, stopHex } from "./skin/store";
 
-// Appearance: the in-game menu's Settings > Appearance "Nav skin" group (islands_demo.cpp appearance),
+// Appearance: the in-game menu's Settings > Appearance "Nav skin" group,
 // as a dialog. Preset lists the presets by name then Custom, each previewed as the nav bar itself,
 // small, beside the open list; Style lists the 29 styles; Colours are the ramp's three stops; Intensity
 // and Motion run 0 .. 2. With no skin the controls show but are off. A custom image is a picture or a

@@ -1,5 +1,4 @@
-/* The panel's header, as the islands menu draws it in its Panel layout (loader/ui/src/islands/
-   screen.cpp panel_nav). In design px from the panel's padding edge:
+/* The panel's header, as the islands menu draws it in its Panel layout. In design px from the panel's padding edge:
      - the row is 46 tall; everything in it is centred 26 down (the band, 40 tall, sits at 6 .. 46)
      - the user block at the left end: a 32 px accent disc, its name 13 medium, a line 11.5 regular
      - the band: the nav skin on the dark band pill, 4 px round its tabs, 34 px lead for the emblem

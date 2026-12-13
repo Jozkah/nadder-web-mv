@@ -1,4 +1,4 @@
-// The picture scenes (draw.cpp picture()): clouds, snow, rain, hearts, paws, zodiac, fins, mantas, koi, dream,
+// The picture scenes: clouds, snow, rain, hearts, paws, zodiac, fins, mantas, koi, dream,
 // wishes, wings, notes, clovers, wisps, shore, crystals, blossom. Laid out like a nameplate: dark under the first
 // tabs, deepening into one vivid picture over the right third, where most of what moves gathers. The left is
 // folded under the label ceiling; the right end only under a much higher one.

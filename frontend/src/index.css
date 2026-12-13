@@ -1,8 +1,7 @@
 /* ============================================================================
    NADDER MEMORY VIEWER — design tokens + theming (islands look)
    Mirrors the in-game menu's islands design in its Panel layout
-   (loader/ui/include/gui/islands.hpp gui::islands::ink_palette,
-   loader/ui/src/islands/screen.cpp panel_nav / subnav_draw / group_card).
+   (its ink palette, header, sub nav and group cards).
    The accent is the brand's gold #fbb825 (state::accent's default). One
    raised panel (34 px corners) holds the header, the sub nav and the group
    cards (18 px); controls round to 8 px; pills round fully.
@@ -75,8 +74,8 @@
   --control-h: 32px;
 
   /* --- Type -------------------------------------------------------------
-     Inter for text, Geist Mono for monospace — same faces the loader's
-     islands.hpp ships, self-hosted above. */
+     Inter for text, Geist Mono for monospace — same faces the in-game
+     menu ships, self-hosted above. */
   --fs-ui: 13px;
   --fs-body: 14px;
   --fs-code: 13px;
@@ -169,7 +168,7 @@
 
   /* Shadows: the islands' soft, faint shadow (no grey ring).
      Lift is used while dragging / for floating overlays. */
-  /* draw.cpp shadow(): black, 16 % at the edge, fading to nothing over 12 px
+  /* The islands shadow: black, 16 % at the edge, fading to nothing over 12 px
      all round (no offset). */
   --shadow-island: 0 0 12px rgba(0, 0, 0, 0.32);
   --shadow-lift:

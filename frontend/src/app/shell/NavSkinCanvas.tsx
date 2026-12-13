@@ -3,8 +3,8 @@ import { FPS, FRAMES_PER_LOOP, type NavSkin, phaseAt, renderSkin } from "./skin"
 import { type PictureSource, openPicture } from "./skin/source";
 import { navSkin, restoreSkinImage, skinImage } from "./skin/store";
 
-// A nav band's moving skin: a canvas 1 px inside the band's edge, as the menu lays the skin's image
-// (screen.cpp panel_nav), redrawn at the skin's 20 frames a second. Its clock runs at the skin's speed
+// A nav band's moving skin: a canvas 1 px inside the band's edge, as the menu lays the skin's image,
+// redrawn at the skin's 20 frames a second. Its clock runs at the skin's speed
 // (0 holds it where it is) and only while the page is shown (a gap counts at most a quarter second, as
 // marble() clamps it); with reduced motion asked for it holds the still at the start of the loop, as
 // the menu's animations setting off does. No skin draws nothing: the band's plain fill shows.

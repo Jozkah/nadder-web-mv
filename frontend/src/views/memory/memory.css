@@ -91,7 +91,7 @@
     color: var(--danger);
 }
 
-/* A list row (rows.cpp list): 32 px slot, lit 2 px in (28 tall, 8 px corners) in the raised fill;
+/* A list row: 32 px slot, lit 2 px in (28 tall, 8 px corners) in the raised fill;
    13 medium in the label ink, bright when picked. */
 .class-row {
     display: flex;
@@ -179,7 +179,7 @@
     align-items: center;
     gap: 12px;
 }
-/* rows.cpp input: 30 tall, the raised fill (the hover fill under the mouse), 8 px corners; focused,
+/* An islands input: 30 tall, the raised fill (the hover fill under the mouse), 8 px corners; focused,
    a ring in the accent at 55 %. */
 .address-input {
     flex: 1 1 auto;
@@ -260,7 +260,7 @@
     gap: 8px;
     margin-top: 8px;
 }
-/* Islands buttons (rows.cpp button_shape): pills 30 tall; primary in the accent with the dark
+/* Islands buttons: pills 30 tall; primary in the accent with the dark
    ink (the accent mixed 35 % toward white under the mouse), the others raised in the label ink. */
 .mem-empty-primary,
 .mem-empty-secondary {
@@ -570,7 +570,7 @@
     --type-color: var(--ink-3); /* quiet neutral for the bitfield types */
 }
 
-/* A list row's tag (rows.cpp list, r.tag): 18 tall, round ends, its colour at 16 % under 11 px
+/* A list row's tag: 18 tall, round ends, its colour at 16 % under 11 px
    medium text in the colour itself. */
 .type-badge {
     --c: var(--type-color, var(--text));
@@ -977,7 +977,7 @@
     font-weight: 500;
     color: var(--ink-2);
 }
-/* A combo's field (rows.cpp combo): the raised fill, 8 px corners, the value bright. */
+/* A combo's field: the raised fill, 8 px corners, the value bright. */
 .mtb-select {
     height: 26px;
     font: inherit;
