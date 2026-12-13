@@ -1,0 +1,821 @@
+/* ============================================================================
+   Nadder Memory Viewer — shell frame (the islands menu's Panel layout)
+
+   Mirrors the loader's in-game menu with settings::layout = Panel
+   (loader/ui/src/islands/screen.cpp): one raised panel, 34 px corners and
+   16 px padding, holds the header (panel_nav), the sub nav centred under it
+   (subnav_draw's panel branch), and the group cards in columns 16 px apart
+   (group_card). The badge (screen::badge) docks under the panel's right end,
+   16 px off it, as the menu's containers dock to the panel's edges.
+
+   Shell primitives (menu pop, status pop, accent picker, theme segment)
+   live here too.
+   ============================================================================ */
+
+@import "./appbar.css";
+@import "./palette.css";
+
+.wb {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    padding: 16px;
+    gap: 16px;
+    box-sizing: border-box;
+    background: transparent;
+}
+
+/* The panel: flat raised surface, its edge, the islands' shadow round it. */
+.wb-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    box-sizing: border-box;
+    background: var(--raised);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-panel);
+    box-shadow: var(--shadow-island);
+}
+
+.wb-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+}
+
+/* The workbench column: no card of its own; each view is an island on the backdrop. */
+.wb-center {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Shared chrome primitives ------------------------------------------------- */
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: var(--ink-2);
+    background: transparent;
+    border: none;
+    border-radius: var(--r-pill);
+    cursor: pointer;
+    transition: background var(--t-fast), color var(--t-fast);
+}
+.icon-btn:hover:not(:disabled) {
+    color: var(--ink);
+    background: var(--surface-4);
+}
+.icon-btn.open {
+    color: var(--ink);
+    background: var(--surface-4);
+}
+.icon-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-4);
+    flex: 0 0 auto;
+}
+.dot.live {
+    background: var(--live);
+    box-shadow: 0 0 0 3px var(--live-bg);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Popover menus (Session / More) ------------------------------------------ */
+
+/* An islands popup (rows.cpp popup_window / menu_popup): the card's fill, its edge, 12 px corners;
+   rows 24 apart, 22 tall, 6 px in with 6 px corners, lit in the hover fill, labels brighten. */
+.menu-pop {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 300;
+    min-width: 240px;
+    padding: 6px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--island);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-popup);
+    box-shadow: var(--shadow-popover);
+    animation: pop-in 0.15s var(--ease);
+}
+.menu-pop--right {
+    left: auto;
+    right: 0;
+}
+.menu-pop-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 22px;
+    padding: 4px 6px;
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    color: var(--ink-2);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--t-fast), color var(--t-fast);
+}
+.menu-pop-item svg {
+    color: var(--ink-3);
+    flex: 0 0 auto;
+}
+.menu-pop-item span:first-of-type {
+    flex: 1 1 auto;
+}
+.menu-pop-item:hover,
+.menu-pop-item:focus-visible {
+    background: var(--hover);
+    color: var(--ink);
+    outline: none;
+}
+.menu-pop-item:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--accent-focus);
+}
+.menu-pop-item:hover svg,
+.menu-pop-item:focus-visible svg {
+    color: var(--ink-2);
+}
+.menu-pop-kbd {
+    font-family: var(--mono);
+    font-size: var(--fs-micro);
+    color: var(--ink-3);
+}
+.menu-pop-flag {
+    font-size: var(--fs-micro);
+    color: var(--accent);
+    background: var(--accent-bg);
+    border-radius: var(--r-pill);
+    padding: 1px 7px;
+}
+.menu-pop-sep {
+    height: 1px;
+    margin: 4px 6px;
+    background: var(--line-soft);
+}
+.menu-pop-head {
+    padding: 6px 6px 3px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+}
+.theme-seg {
+    display: flex;
+    gap: 4px;
+    padding: 3px 5px 6px;
+}
+.theme-seg-btn {
+    flex: 1 1 0;
+    padding: 7px 4px;
+    font-size: 12px;
+    color: var(--ink-2);
+    background: var(--surface-3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-field);
+    cursor: pointer;
+    transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+.theme-seg-btn:hover {
+    color: var(--ink);
+    border-color: var(--line-strong);
+}
+.theme-seg-btn.active {
+    color: var(--accent);
+    background: var(--accent-bg);
+    border-color: var(--accent-line);
+    font-weight: 600;
+}
+.theme-seg-swatch {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: -1px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+/* Custom-theme colour pickers (accent + background) ----------------------- */
+.accent-picker {
+    padding: 4px 5px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.color-control {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.color-control-label {
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+.accent-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.accent-swatch {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-field);
+    background: none;
+    cursor: pointer;
+    overflow: hidden;
+}
+.accent-swatch::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+.accent-swatch::-webkit-color-swatch,
+.accent-swatch::-moz-color-swatch {
+    border: none;
+    border-radius: var(--r-field);
+}
+.accent-hex {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 0 8px;
+    color: var(--ink);
+    background: var(--surface-3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-field);
+}
+.accent-reset {
+    flex: 0 0 auto;
+    height: 28px;
+    padding: 0 9px;
+    font-size: var(--fs-micro);
+    color: var(--ink-2);
+    background: var(--surface-3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-field);
+    cursor: pointer;
+}
+.accent-reset:hover {
+    color: var(--accent);
+    border-color: var(--accent-line);
+}
+.accent-presets {
+    display: flex;
+    gap: 5px;
+    margin-top: 7px;
+    flex-wrap: wrap;
+}
+.accent-preset {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform var(--t-fast);
+}
+.accent-preset:hover {
+    transform: scale(1.12);
+}
+.accent-preset.active {
+    box-shadow: 0 0 0 2px var(--surface-float), 0 0 0 3px var(--accent);
+}
+.menu-pop-note {
+    padding: 6px 9px 4px;
+    font-size: var(--fs-micro);
+    line-height: 1.4;
+    color: var(--ink-3);
+}
+.menu-pop-note code {
+    font-size: 10.5px;
+    padding: 1px 4px;
+}
+
+/* The band's tabs (panel_nav): 32 tall, 13 px either side, glyph 15 then 7 px to the label, 2 px
+   apart. Idle labels take the band's tint (white mixed 36 % toward it) with a faint shadow a pixel
+   down so they keep their edge over the skin's bright end; hover adds white 5.5 %; the picked tab
+   is a pane of glass. */
+.rail {
+    flex: 0 1 auto;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+.rail-items {
+    display: flex;
+    flex-direction: row;
+    gap: 2px;
+    align-items: center;
+}
+
+.rail-item {
+    position: relative;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 13px;
+    /* The idle label: white mixed towards the skin's tint (screen.cpp), set on the band per skin. */
+    color: var(--band-idle, #b1babe);
+    background: transparent;
+    border: none;
+    border-radius: var(--r-pill);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+    transition: color var(--t-fast), background var(--t-fast);
+}
+.rail-item svg {
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+}
+.rail-item:hover {
+    color: #f3f5f9;
+    background: rgba(255, 255, 255, 0.055);
+}
+.rail-item.active {
+    color: #f3f5f9;
+    background: rgba(255, 255, 255, 0.149);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.216);
+}
+.rail-label {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+/* Contextual sidebar: a group card in the first column (group_card). Its top lines up with the
+   view's card, under the sub nav's row (34 + 16). The card: card fill, its edge, 18 px corners, the
+   islands' shadow; the title 14 semibold bright, 16 in and centred 22 down; rows from 39 down. */
+
+.sidebar {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 0;
+    display: flex;
+    margin-top: 50px;
+    background: var(--island);
+    border: 1px solid var(--island-edge);
+    border-radius: var(--r-island);
+    box-shadow: var(--shadow-island);
+}
+.sidebar-inner {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: inherit;
+}
+.sidebar-head {
+    flex: 0 0 auto;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 9px 0 16px;
+    box-sizing: border-box;
+}
+.sidebar-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.sidebar-collapse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    color: var(--ink-3);
+    background: transparent;
+    border: none;
+    border-radius: var(--r-field);
+    cursor: pointer;
+    transition: color var(--t-fast), background var(--t-fast);
+}
+.sidebar-collapse:hover {
+    color: var(--ink);
+    background: var(--raised);
+}
+.sidebar-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 16px 9px;
+}
+.sidebar-section + .sidebar-section {
+    margin-top: 4px;
+}
+/* A list heading (rows.cpp list, r.header): 12 semibold in the label ink 4 px in, a rule in the
+   edge colour 14 px after it to the row's end. */
+.sidebar-section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 32px;
+    padding: 0 0 0 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+}
+.sidebar-section-head::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--line-soft);
+}
+.sidebar-section-action {
+    order: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-left: -6px;
+    color: var(--ink-3);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.sidebar-section-action:hover {
+    color: var(--ink);
+    background: var(--raised);
+}
+/* A list row (rows.cpp list): a 32 px slot, lit 2 px in (28 tall, 8 px corners) in the raised fill
+   when picked or under the mouse; the glyph 14 px centred 15 in, muted (the accent when picked);
+   the label 30 in, 13 medium, label ink (bright when picked). */
+.sidebar-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    height: 32px;
+    padding: 0 10px 0 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: transparent;
+    background-clip: content-box;
+    border: none;
+    border-block: 2px solid transparent;
+    border-radius: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--t-fast), color var(--t-fast);
+}
+.sidebar-row svg {
+    color: var(--ink-3);
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+}
+.sidebar-row:hover,
+.sidebar-row.active {
+    background-color: var(--raised);
+}
+.sidebar-row.active {
+    color: var(--ink);
+}
+.sidebar-row.active svg {
+    color: var(--accent);
+}
+.sidebar-row .dot {
+    margin: 0 3px 0 4px;
+}
+.sidebar-row.editing {
+    padding: 0 8px;
+}
+.sidebar-row.editing input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 3px 7px;
+    font: inherit;
+}
+.sidebar-row-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sidebar-row-meta {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-3);
+}
+.sidebar-empty {
+    padding: 6px 4px 10px;
+    font-size: 12.3px;
+    line-height: 1.55;
+    color: var(--ink-3);
+}
+.sidebar-resizer {
+    position: absolute;
+    top: 0;
+    right: -12px;
+    width: 8px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 5;
+}
+.sidebar-resizer:hover {
+    background: linear-gradient(90deg, transparent, var(--accent-bg), transparent);
+}
+
+/* Status bar: the menu's badge (screen::badge), docked under the panel's right end. A pill 25 tall
+   in the card's fill and edge; items 12.5 medium, the first bright and the rest in the label ink,
+   18 px apart with a 15 px rule in the edge colour between them. A dot (a list row's, 7 px) says the
+   state, its text says the same. */
+
+.statusbar {
+    flex: 0 0 auto;
+    height: 25px;
+    display: flex;
+    align-items: stretch;
+    align-self: flex-end;
+    max-width: 100%;
+    padding: 0 1px;
+    box-sizing: border-box;
+    background: var(--island);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-pill);
+    box-shadow: var(--shadow-island);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+.statusbar-group {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+}
+.statusbar-spacer {
+    flex: 0 0 0;
+    align-self: center;
+    width: 1px;
+    height: 15px;
+    background: var(--line-soft);
+}
+.status-anchor {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+}
+.statusbar-group > :not(:first-child) {
+    border-left: 1px solid transparent;
+    background-image: linear-gradient(var(--line-soft), var(--line-soft));
+    background-size: 1px 15px;
+    background-position: left center;
+    background-repeat: no-repeat;
+}
+.status-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 9px;
+    color: var(--ink-2);
+    background: transparent;
+    border: none;
+    border-radius: var(--r-pill);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: default;
+    white-space: nowrap;
+}
+.statusbar > .statusbar-group:first-child > :first-child .status-item,
+.statusbar > .statusbar-group:first-child > .status-item:first-child {
+    color: var(--ink);
+}
+.status-item:not(:disabled) {
+    cursor: pointer;
+}
+.status-item:not(:disabled):hover {
+    color: var(--ink);
+    background-color: var(--raised);
+}
+.status-glyph {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-4);
+    /* The glyph text stays for screen readers' sake only; the dot is the mark. Push it out of the
+       box (font-size 0 alone leaves colour emoji drawn at the minimum font size). */
+    font-size: 0;
+    overflow: hidden;
+    text-indent: 100%;
+    white-space: nowrap;
+    flex: 0 0 auto;
+}
+.status-text {
+    font: inherit;
+}
+.status-item.tone-live .status-glyph {
+    background: var(--live);
+}
+.status-item.tone-warn .status-glyph {
+    background: var(--warn);
+}
+.status-item.tone-danger .status-glyph {
+    background: var(--danger);
+}
+.status-item.tone-idle .status-glyph {
+    display: none;
+}
+
+/* A rows panel (rows.cpp rows_panel): an islands popup, its title 14 semibold 12 px in. */
+.status-pop {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    z-index: 300;
+    width: 300px;
+    padding: 8px 12px 12px;
+    box-sizing: border-box;
+    background: var(--island);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-popup);
+    box-shadow: var(--shadow-popover);
+    animation: pop-in 0.15s var(--ease);
+    font-weight: 400;
+}
+.status-pop-head {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+.status-pop-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    font-size: var(--fs-ui);
+    color: var(--ink-2);
+}
+.status-pop-row b {
+    color: var(--ink-3);
+    font-weight: 400;
+}
+.status-pop-note {
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px solid var(--line-soft);
+    font-size: var(--fs-ui);
+    line-height: 1.55;
+    color: var(--ink-3);
+}
+
+.status-pop-wide {
+    width: 360px;
+}
+.status-pop-warn {
+    color: var(--warn);
+    font-weight: 700;
+}
+.status-cap-list {
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+.status-cap-row {
+    display: grid;
+    grid-template-columns: 14px 1fr auto;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 0;
+    font-size: var(--fs-ui);
+}
+.status-cap-glyph {
+    text-align: center;
+}
+.status-cap-row.on {
+    color: var(--ink);
+}
+.status-cap-row.off {
+    color: var(--ink-3);
+}
+.status-cap-row.prov-confirmed .status-cap-glyph {
+    color: var(--live);
+}
+.status-cap-row.prov-derived .status-cap-glyph {
+    color: var(--accent, var(--live));
+}
+.status-cap-row.prov-assumed .status-cap-glyph {
+    color: var(--warn);
+}
+.status-cap-row.prov-unavailable .status-cap-glyph,
+.status-cap-row.prov-disconnected .status-cap-glyph {
+    color: var(--ink-3);
+}
+.status-cap-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.status-cap-prov {
+    font-size: var(--fs-micro);
+    font-family: var(--mono);
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+}
+.status-cap-row.prov-assumed .status-cap-prov {
+    color: var(--warn);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-pop,
+    .status-pop {
+        animation: none;
+    }
+    .rail-item,
+    .icon-btn,
+    .sidebar-row,
+    .status-item {
+        transition: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .wb {
+        padding: 10px;
+        gap: 10px;
+    }
+    .wb-panel {
+        padding: 10px;
+        gap: 10px;
+        border-radius: 28px;
+    }
+    /* No room for a column beside the views: the sidebar becomes a short card above them. */
+    .wb-body {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .sidebar {
+        width: auto !important;
+        max-height: 132px;
+        margin-top: 0;
+    }
+    .sidebar-resizer {
+        display: none;
+    }
+    /* The process side of the badge repeats the header's target block: drop it before it crushes. */
+    .statusbar-spacer,
+    .statusbar-spacer + .statusbar-group {
+        display: none;
+    }
+    .status-item {
+        white-space: nowrap;
+    }
+}

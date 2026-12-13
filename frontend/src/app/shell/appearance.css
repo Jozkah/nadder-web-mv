@@ -1,0 +1,292 @@
+/* Appearance: the menu's "Nav skin" group as a dialog. The card as a group card (card fill, its edge,
+   18 px corners, the islands' shadow; the title 14 semibold bright, 16 in), rows as the groups' (label
+   in the label ink on the left, the control on the right), combos and sliders in the raised fill. */
+
+.appearance-overlay {
+    align-items: flex-start;
+}
+.appearance {
+    width: min(420px, 94vw);
+    padding: 0 16px 12px;
+    box-sizing: border-box;
+    background: var(--island);
+    border: 1px solid var(--island-edge);
+    border-radius: var(--r-island);
+    box-shadow: var(--shadow-island), 0 16px 40px rgba(0, 0, 0, 0.35);
+    animation: pop-in 0.13s var(--ease-out);
+}
+.appearance-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 39px;
+    padding-top: 5px;
+    box-sizing: border-box;
+}
+.appearance-head h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.round.round--small {
+    width: 26px;
+    height: 26px;
+    margin-right: -7px;
+}
+
+.appearance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 36px;
+}
+.appearance-label {
+    flex: 0 0 auto;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-2);
+}
+.appearance-row.off .appearance-label {
+    color: var(--ink-4);
+}
+.appearance-control {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 0;
+}
+.appearance-file {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--ink);
+}
+.appearance-buttons {
+    display: flex;
+    gap: 8px;
+    padding: 4px 0;
+}
+.appearance-button {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 32px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--raised);
+    border: none;
+    border-radius: var(--r-field);
+    cursor: pointer;
+    transition: background-color var(--t-fast);
+}
+.appearance-button:hover {
+    background: var(--hover);
+}
+
+/* Colours: three swatches. */
+.appearance-stops {
+    display: flex;
+    gap: 6px;
+}
+.appearance-stop {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    background: none;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-check);
+    cursor: pointer;
+}
+.appearance-stop::-webkit-color-swatch-wrapper {
+    padding: 2px;
+}
+.appearance-stop::-webkit-color-swatch {
+    border: none;
+    border-radius: 3.5px;
+}
+.appearance-stop::-moz-color-swatch {
+    border: none;
+    border-radius: 3.5px;
+}
+.appearance-stop:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* Sliders: a thin track filled in the accent to the value, a round knob. */
+.appearance-slider {
+    width: 170px;
+    height: 18px;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+.appearance-slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: var(--r-pill);
+    background: linear-gradient(90deg, var(--accent) var(--fill), var(--raised) var(--fill));
+}
+.appearance-slider::-moz-range-track {
+    height: 4px;
+    border-radius: var(--r-pill);
+    background: linear-gradient(90deg, var(--accent) var(--fill), var(--raised) var(--fill));
+}
+.appearance-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: none;
+}
+.appearance-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: none;
+}
+.appearance-slider:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+.appearance-value {
+    min-width: 38px;
+    text-align: right;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+}
+
+/* Combo: a pill in the raised fill, its list a popup under it, the preview beside the list. */
+.combo {
+    position: relative;
+}
+.combo-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 200px;
+    height: 30px;
+    padding: 0 10px 0 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--raised);
+    border: none;
+    border-radius: var(--r-field);
+    cursor: pointer;
+    transition: background-color var(--t-fast);
+}
+.combo-button:hover,
+.combo-button.open {
+    background: var(--hover);
+}
+.combo-button svg {
+    color: var(--ink-3);
+}
+.combo-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 2;
+    width: 200px;
+    max-height: 300px;
+    margin: 0;
+    padding: 4px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    list-style: none;
+    background: var(--island);
+    border: 1px solid var(--island-edge);
+    border-radius: var(--r-popup);
+    box-shadow: var(--shadow-island), 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.combo-item {
+    padding: 6px 8px;
+    font-size: 13px;
+    color: var(--ink-2);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+}
+.combo-item.hot {
+    color: var(--ink);
+    background: var(--hover);
+}
+.combo-item.picked {
+    color: var(--accent);
+}
+.combo-preview {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: calc(200px + 8px);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* nav_miniature: the band at .62, its round ends, the band fill under the skin. */
+.mini-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: var(--r-pill);
+    background: var(--band);
+    box-shadow: inset 0 0 0 1px var(--line-soft), var(--shadow-island);
+}
+.mini-nav--plain {
+    background: var(--raised);
+}
+.mini-nav-skin {
+    position: absolute;
+    inset: 1px;
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
+    border-radius: var(--r-pill);
+}
+.mini-nav-tabs {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+.mini-nav-tab {
+    display: inline-flex;
+    justify-content: center;
+    width: 68px;
+}
+.mini-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 10px;
+    font-size: 8px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--band-idle);
+    border-radius: var(--r-pill);
+}
+.mini-nav-pill.lit {
+    color: #f3f5f9;
+    background: rgba(255, 255, 255, 0.149);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.216);
+}
+
+@media (max-width: 760px) {
+    .combo-preview {
+        display: none;
+    }
+}

@@ -1,0 +1,499 @@
+/* ============================================================================
+   NADDER MEMORY VIEWER — design tokens + theming (islands look)
+   Mirrors the in-game menu's islands design in its Panel layout
+   (loader/ui/include/gui/islands.hpp gui::islands::ink_palette,
+   loader/ui/src/islands/screen.cpp panel_nav / subnav_draw / group_card).
+   The accent is the brand's gold #fbb825 (state::accent's default). One
+   raised panel (34 px corners) holds the header, the sub nav and the group
+   cards (18 px); controls round to 8 px; pills round fully.
+
+   Three themes (all share the same islands shape; only hues move):
+     • Loader-dark (default) — the in-game menu's own ink palette
+     • Dark — same, kept as a named preset
+     • Off-White — low-glare light paper, same gold accent
+   Every colour is a role-named semantic token; views consume tokens, never a
+   hex. Non-colour tokens (spacing/radius/type/motion/metrics/fonts) live once
+   in :root.
+   ============================================================================ */
+
+/* Inter and Geist Mono, self-hosted (variable weight, latin), as the menu and the docs site ship
+   them. Licences: assets/fonts/LICENSE-inter.txt (SIL OFL 1.1, as Geist Mono). */
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* --- Spacing scale ----------------------------------------------------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* --- Radii ------------------------------------------------------------
+     Islands rounds generously. Cards and panels get 18 px (r-island); nav
+     band 26 px (r-band); fields and buttons 8 px (r-field); pills 999 px.
+     The legacy --r-sm / --r / --r-lg stay mapped so inner view CSS keeps
+     working without a rewrite. */
+  --r-island: 18px;
+  --r-panel: 34px;
+  --r-popup: 12px;
+  --r-band: 20px;
+  --r-pill: 999px;
+  --r-field: 8px;
+  --r-check: 5.5px;
+  --r-sm: 6px;
+  --r: 8px;
+  --r-lg: 14px;
+
+  /* --- Chrome metrics ---------------------------------------------------
+     Named like the islands tokens (is-*). --rail-w is kept as the sidebar
+     width for narrow screens; the activity rail itself is now a horizontal
+     pill on the nav band and does not use its own width variable. */
+  --nav-band-h: 52px;
+  --nav-row-h: 42px;
+  --nav-pad: 10px;
+  --island-gap: 18px;
+  --island-pad: 16px;
+  --field-h: 30px;
+  --appbar-h: 44px;
+  --rail-w: 42px;
+  --statusbar-h: 28px;
+  --sidebar-w: 256px;
+  --control-h: 32px;
+
+  /* --- Type -------------------------------------------------------------
+     Inter for text, Geist Mono for monospace — same faces the loader's
+     islands.hpp ships, self-hosted above. */
+  --fs-ui: 13px;
+  --fs-body: 14px;
+  --fs-code: 13px;
+  --fs-micro: 11px;
+  --fs-small: 12px;
+  --fs-title: 26px;
+
+  /* --- Motion (islands' own tokens) ------------------------------------- */
+  --t-fast: 0.12s ease;
+  --t: 0.16s ease;
+  --t-quick: 0.15s;
+  --t-fast-dur: 0.25s;
+  --t-medium: 0.35s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- Fonts ------------------------------------------------------------- */
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  --heading: var(--sans);
+  --mono: "Geist Mono", "JetBrains Mono", ui-monospace, "Cascadia Code",
+    "Cascadia Mono", "Source Code Pro", Menlo, Consolas, "Liberation Mono",
+    monospace;
+
+  /* ======================================================================
+     LOADER-DARK (default) — the in-game menu's ink palette, green accent
+     ink_palette → token
+       backdrop (gradient)      → --backdrop
+       card           rgb(18, 20, 24)   #121418  → --surface-2 / island
+       card_edge      rgb(36, 38, 42)   #24262a  → --line
+       raised         rgb(29, 30, 34)   #1d1e22  → --surface-3 / control bg
+       hover          rgb(40, 42, 47)   #282a2f  → --surface-4 / hover
+       edge           rgb(38, 40, 44)   #26282c  → --line-soft
+       bright         rgb(243, 245, 249) #f3f5f9 → --ink
+       label          rgb(174, 175, 179) #aeafb3 → --ink-2
+       muted          rgb(134, 135, 140) #86878c → --ink-3
+       subtle         rgb(104, 105, 110) #68696e → --ink-4
+       dark           rgb( 24,  25,  29) #18191d → --surface-0 / code bg
+       nav_band       rgb( 14,  14,  15) #0e0e0f → --band
+     Accent: col::scheme rgb(159, 202, 43) #9fca2b (green, in-game menu's).
+     ====================================================================== */
+  --backdrop:
+    radial-gradient(90% 70% at 100% 0%, #293246, transparent 70%),
+    radial-gradient(90% 70% at 0% 0%, #171a22, transparent 70%),
+    #1f2027;
+
+  --surface-0: #18191d;
+  --surface-1: #1f2027;
+  --surface-2: #121418;
+  --surface-3: #1d1e22;
+  --surface-4: #282a2f;
+  --surface-float: #1d1e22;
+  --island: #121418;
+  --island-edge: #24262a;
+  --band: #0e0e0f;
+  --raised: #1d1e22;
+  --hover: #282a2f;
+
+  --line: #24262a;
+  --line-soft: #26282c;
+  --line-strong: #2e3035;
+
+  --ink: #f3f5f9;
+  --ink-2: #aeafb3;
+  --ink-3: #86878c;
+  --ink-4: #68696e;
+
+  --accent: #fbb825;
+  --accent-strong: #fcd171;
+  --accent-soft: #c9941e;
+  --accent-bg: rgba(251, 184, 37, 0.14);
+  --accent-bg-strong: rgba(251, 184, 37, 0.22);
+  --accent-line: rgba(251, 184, 37, 0.45);
+  --accent-focus: rgba(251, 184, 37, 0.55);
+  --accent-ink: #18191d;
+  --on-accent: #18191d;
+
+  --live: #5ee6a8;
+  --live-bg: rgba(94, 230, 168, 0.14);
+  --live-line: rgba(94, 230, 168, 0.42);
+  --warn: #f4b84a;
+  --warn-bg: rgba(244, 184, 74, 0.16);
+  --danger: #f4868e;
+  --danger-bg: rgba(244, 134, 142, 0.14);
+  --danger-line: rgba(244, 134, 142, 0.45);
+
+  --social-bg: rgba(255, 255, 255, 0.04);
+  --scrollbar-thumb: rgba(236, 237, 241, 0.16);
+  --scrollbar-thumb-hover: rgba(236, 237, 241, 0.32);
+
+  /* Shadows: the islands' soft, faint shadow (no grey ring).
+     Lift is used while dragging / for floating overlays. */
+  /* draw.cpp shadow(): black, 16 % at the edge, fading to nothing over 12 px
+     all round (no offset). */
+  --shadow-island: 0 0 12px rgba(0, 0, 0, 0.32);
+  --shadow-lift:
+    0 0 0 1px rgba(0, 0, 0, 0.02),
+    0 8px 18px rgba(0, 0, 0, 0.2),
+    0 2px 4px rgba(0, 0, 0, 0.12);
+  --shadow-popover: 0 0 12px rgba(0, 0, 0, 0.32);
+  --shadow-modal:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 24px 56px rgba(0, 0, 0, 0.56);
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --elev-2: var(--shadow-island);
+  --elev-pop: var(--shadow-popover);
+
+  color-scheme: dark;
+
+  /* --- Signature gradient (used on active markers, bars) ----------------- */
+  --signal: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    rgba(251, 184, 37, 0.35) 58%,
+    transparent 100%
+  );
+
+  /* ---- Legacy aliases (inner view CSS reads these) ---------------------- */
+  --bg: var(--surface-1);
+  --bg-deep: var(--surface-0);
+  --bg-shell: var(--surface-1);
+  --code-bg: var(--surface-0);
+  --btn-bg: var(--surface-3);
+  --border: var(--line);
+  --border-soft: var(--line-soft);
+  --text: var(--ink-2);
+  --text-h: var(--ink);
+  --text-dim: var(--ink-3);
+  --accent-border: var(--accent-line);
+  --shadow: var(--shadow-island);
+  --hue-bar: var(--signal);
+  --bevel: 0 0 0 1px var(--island-edge);
+  --radius: var(--r);
+  --pop-shadow: var(--shadow-popover);
+
+  accent-color: var(--accent);
+
+  font: var(--fs-body) / 1.5 var(--sans);
+  /* The menu sizes text by its cell height (GDI's positive font height), so a "13 px" label has an
+     11 px em: Inter's ascent + descent is 1.21 em. Measured on the demo at 96 dpi: 13 px labels
+     have 8 px capitals. Every size in this stylesheet is the menu's design size; this draws them
+     at the menu's em by fixing the x-height at Inter's 0.546 times 11/13. */
+  font-size-adjust: 0.462;
+  color: var(--ink-2);
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: var(--fs-ui);
+  }
+}
+
+/* ========================================================================
+   DARK theme — same islands palette; explicit named preset
+   ======================================================================== */
+:root[data-theme="dark"] {
+  --backdrop:
+    radial-gradient(90% 70% at 100% 0%, #293246, transparent 70%),
+    radial-gradient(90% 70% at 0% 0%, #171a22, transparent 70%),
+    #1f2027;
+
+  --surface-0: #18191d;
+  --surface-1: #1f2027;
+  --surface-2: #121418;
+  --surface-3: #1d1e22;
+  --surface-4: #282a2f;
+  --surface-float: #1d1e22;
+  --island: #121418;
+  --island-edge: #24262a;
+  --band: #0e0e0f;
+  --raised: #1d1e22;
+  --hover: #282a2f;
+
+  --line: #24262a;
+  --line-soft: #26282c;
+  --line-strong: #2e3035;
+
+  --ink: #f3f5f9;
+  --ink-2: #aeafb3;
+  --ink-3: #86878c;
+  --ink-4: #68696e;
+
+  --accent: #fbb825;
+  --accent-strong: #fcd171;
+  --accent-soft: #c9941e;
+  --accent-bg: rgba(251, 184, 37, 0.14);
+  --accent-bg-strong: rgba(251, 184, 37, 0.22);
+  --accent-line: rgba(251, 184, 37, 0.45);
+  --accent-focus: rgba(251, 184, 37, 0.55);
+  --accent-ink: #18191d;
+  --on-accent: #18191d;
+
+  --live: #5ee6a8;
+  --live-bg: rgba(94, 230, 168, 0.14);
+  --live-line: rgba(94, 230, 168, 0.42);
+  --warn: #f4b84a;
+  --warn-bg: rgba(244, 184, 74, 0.16);
+  --danger: #f4868e;
+  --danger-bg: rgba(244, 134, 142, 0.14);
+  --danger-line: rgba(244, 134, 142, 0.45);
+
+  --social-bg: rgba(255, 255, 255, 0.04);
+  --scrollbar-thumb: rgba(236, 237, 241, 0.16);
+  --scrollbar-thumb-hover: rgba(236, 237, 241, 0.32);
+
+  color-scheme: dark;
+}
+
+/* ========================================================================
+   OFF-WHITE theme — warm, low-glare light. Accent drops to col::scheme2
+   (#638e00) for 4.5:1 contrast on the paper page.
+   ======================================================================== */
+:root[data-theme="offwhite"] {
+  --backdrop:
+    radial-gradient(90% 70% at 100% 0%, #e3e8f2, transparent 70%),
+    radial-gradient(90% 70% at 0% 0%, #eceef3, transparent 70%),
+    #f1f2f5;
+
+  --surface-0: #f8f8fa;
+  --surface-1: #f1f2f5;
+  --surface-2: #ffffff;
+  --surface-3: #ffffff;
+  --surface-4: #f1f1f4;
+  --surface-float: #ffffff;
+  --island: #ffffff;
+  --island-edge: #e3e4ea;
+  --band: #0e0e0f;
+  /* The dark islands put white cards' controls on the raised tone; keep it a step off the cards
+     here too, or fields and picked rows vanish into a white card. */
+  --raised: #f2f2f5;
+  --hover: #e8e8ed;
+
+  --line: #e3e4ea;
+  --line-soft: #ededf2;
+  --line-strong: #d4d5db;
+
+  --ink: #16161c;
+  --ink-2: #55555f;
+  --ink-3: #71717f;
+  --ink-4: #9a9aa8;
+
+  --accent: #fbb825;
+  --accent-strong: #fcd171;
+  --accent-soft: #c9941e;
+  --accent-bg: rgba(251, 184, 37, 0.14);
+  --accent-bg-strong: rgba(251, 184, 37, 0.22);
+  --accent-line: rgba(251, 184, 37, 0.45);
+  --accent-focus: rgba(251, 184, 37, 0.55);
+  --accent-ink: #18191d;
+  --on-accent: #18191d;
+
+  --live: #2f8f5f;
+  --live-bg: rgba(47, 143, 95, 0.16);
+  --live-line: rgba(47, 143, 95, 0.45);
+  --warn: #b0751a;
+  --warn-bg: rgba(176, 117, 26, 0.16);
+  --danger: #c2453c;
+  --danger-bg: rgba(194, 69, 60, 0.16);
+  --danger-line: rgba(194, 69, 60, 0.45);
+
+  --social-bg: rgba(40, 35, 20, 0.05);
+  --scrollbar-thumb: rgba(22, 22, 28, 0.2);
+  --scrollbar-thumb-hover: rgba(22, 22, 28, 0.38);
+
+  --shadow-island:
+    0 0 0 1px rgb(16 16 24 / 2%),
+    0 4px 12px rgb(16 16 24 / 6%),
+    0 1px 3px rgb(16 16 24 / 5%);
+
+  color-scheme: light;
+}
+
+/* Usability baseline ------------------------------------------------------- */
+
+body {
+  margin: 0;
+  background: var(--backdrop) fixed;
+}
+
+#root {
+  width: 100%;
+  height: 100svh;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: transparent;
+}
+
+#social .button-icon {
+  filter: invert(1) brightness(2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 2px;
+  border-radius: var(--r-field);
+}
+
+::selection {
+  background: var(--accent-bg-strong);
+  color: var(--ink);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-field);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-3);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-line);
+}
+select option {
+  background: var(--surface-float);
+  color: var(--ink);
+}
+
+button {
+  font: inherit;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--r-pill);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 600;
+  color: var(--ink);
+  text-wrap: balance;
+}
+h1 {
+  font-size: 34px;
+  letter-spacing: -0.6px;
+  margin: 28px 0;
+  @media (max-width: 1024px) {
+    font-size: 26px;
+    margin: 18px 0;
+  }
+}
+h2 {
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 17px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+}
+code {
+  font-size: var(--fs-code);
+  line-height: 1.35;
+  padding: 3px 7px;
+  background: var(--surface-0);
+  border: 1px solid var(--line-soft);
+}

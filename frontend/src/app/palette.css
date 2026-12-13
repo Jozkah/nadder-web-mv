@@ -1,0 +1,458 @@
+/* Command palette — a centred overlay dialog opened with Ctrl/Cmd+K. Drawn as an islands popup at
+   dialog size: the card's fill and edge, 18 px corners, the islands' shadow; rows lit in the hover
+   fill with the label turning bright; headings as a list's (12 semibold, the label ink). */
+
+.palette-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 600;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 12vh;
+    background: rgba(4, 6, 9, 0.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.palette {
+    position: relative;
+    width: min(680px, 94vw);
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--island);
+    border: 1px solid var(--island-edge);
+    border-radius: var(--r-island);
+    box-shadow: var(--shadow-island), 0 16px 40px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    animation: pop-in 0.13s var(--ease-out);
+}
+
+.palette-input-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--line-soft);
+}
+.palette-input-row svg {
+    color: var(--ink-3);
+    flex: 0 0 auto;
+}
+.palette-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    outline: none;
+}
+.palette-input::placeholder {
+    color: var(--ink-3);
+}
+.palette-esc {
+    flex: 0 0 auto;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-3);
+    background: var(--raised);
+    border: none;
+    border-radius: var(--r-pill);
+    padding: 2px 8px;
+}
+
+.palette-list {
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+.palette-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: var(--r-field);
+    cursor: pointer;
+}
+.palette-item.active {
+    background: var(--hover);
+}
+.palette-item-icon {
+    flex: 0 0 auto;
+    width: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-3);
+}
+.palette-item.active .palette-item-icon {
+    color: var(--ink);
+}
+.palette-item-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+.palette-item-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.palette-item-hint {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.palette-item-group {
+    flex: 0 0 auto;
+    font-size: 12px;
+    color: var(--ink-3);
+}
+.palette-item.active .palette-item-group {
+    color: var(--ink-2);
+}
+.palette-item-kbd {
+    flex: 0 0 auto;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: var(--raised);
+    border: none;
+    border-radius: var(--r-pill);
+    padding: 2px 8px;
+}
+.palette-empty {
+    padding: 26px 16px;
+    text-align: center;
+    font-size: var(--fs-ui);
+    color: var(--ink-3);
+}
+
+/* Clear-query button in the input row. */
+.palette-clear {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    color: var(--ink-3);
+    background: transparent;
+    border: none;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+}
+.palette-clear:hover {
+    color: var(--ink);
+    background: var(--raised);
+}
+
+/* Parsed-filter chips (prefix / scope / group / negative) shown under the input. */
+.palette-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--line-soft);
+}
+.palette-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-family: var(--mono);
+    color: var(--ink-2);
+    background: var(--raised);
+    border: none;
+    border-radius: var(--r-pill);
+    padding: 2px 8px;
+    cursor: pointer;
+}
+.palette-chip:hover {
+    color: var(--ink);
+}
+.palette-chip--error {
+    color: var(--danger, #d66);
+    background: transparent;
+    cursor: default;
+}
+
+/* Body splits into the result list and an optional preview pane. */
+.palette-body {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+}
+.palette-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Grouped list. */
+.palette-group {
+    list-style: none;
+}
+.palette-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 10px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+}
+.palette-group-count {
+    font-weight: 400;
+    color: var(--ink-3);
+}
+.palette-group-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.palette-item.disabled {
+    opacity: 0.55;
+}
+.palette-item-reason {
+    font-size: var(--fs-micro);
+    color: var(--danger, #d66);
+}
+.palette-item.active .palette-item-title {
+    color: var(--ink);
+}
+.palette-item-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.palette-item-title mark {
+    background: transparent;
+    color: var(--accent);
+    font-weight: 600;
+}
+.palette-badge {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: var(--raised);
+    border: none;
+    border-radius: var(--r-pill);
+    padding: 1px 7px;
+}
+.palette-badge[data-kind="main"] {
+    color: var(--accent);
+    background: var(--accent-bg);
+}
+.palette-item-more {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    color: var(--ink-3);
+    background: transparent;
+    border: none;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    opacity: 0;
+}
+.palette-item.active .palette-item-more,
+.palette-item:hover .palette-item-more {
+    opacity: 1;
+}
+.palette-item-more:hover {
+    color: var(--ink);
+    background: var(--raised);
+}
+
+/* Preview pane (wide screens only). */
+.palette-preview {
+    flex: 0 0 220px;
+    border-left: 1px solid var(--line-soft);
+    padding: 12px;
+    overflow-y: auto;
+    font-size: var(--fs-ui);
+}
+.palette-preview-title {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+.palette-preview-rows {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3px 10px;
+    margin: 0;
+}
+.palette-preview-rows dt {
+    color: var(--ink-3);
+}
+.palette-preview-rows dd {
+    margin: 0;
+    font-family: var(--mono);
+    color: var(--ink-2);
+    word-break: break-all;
+}
+.palette-preview-body {
+    margin-top: 10px;
+    color: var(--ink-2);
+    white-space: pre-wrap;
+}
+
+/* Footer with count and key hints. */
+.palette-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 12px;
+    color: var(--ink-3);
+}
+.palette-loading {
+    color: var(--accent-soft);
+}
+.palette-hints kbd {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: var(--raised);
+    border: none;
+    border-radius: var(--r-pill);
+    padding: 1px 6px;
+    margin: 0 1px;
+}
+
+.palette-provider-errors {
+    padding: 6px 12px;
+    border-top: 1px solid var(--line-soft);
+}
+.palette-provider-error {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--danger, #d66);
+}
+
+.palette-hints-empty {
+    text-align: left;
+    color: var(--ink-3);
+}
+.palette-hints-empty ul {
+    margin: 8px 0 0;
+    padding-left: 16px;
+    line-height: 1.9;
+}
+.palette-hints-empty code,
+.palette-empty code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--raised);
+    border-radius: 6px;
+    padding: 0 5px;
+}
+
+/* Action submenu — a small popover over the palette. */
+.palette-actionmenu-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(4, 6, 9, 0.35);
+    border-radius: var(--r-island);
+}
+.palette-actionmenu {
+    width: min(360px, 80%);
+    max-height: 70%;
+    overflow-y: auto;
+    background: var(--island);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-popup);
+    box-shadow: var(--pop-shadow);
+    padding: 6px;
+}
+.palette-actionmenu-head {
+    padding: 6px 8px;
+    font-size: 11px;
+    color: var(--ink-3);
+    border-bottom: 1px solid var(--line-soft);
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.palette-actionmenu-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 4px 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+}
+.palette-actionmenu-item.active {
+    background: var(--hover);
+    color: var(--ink);
+}
+.palette-actionmenu-item.destructive {
+    color: var(--danger, #d66);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Narrow screens: drop the preview pane. */
+@media (max-width: 680px) {
+    .palette-preview {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .palette {
+        animation: none;
+    }
+}

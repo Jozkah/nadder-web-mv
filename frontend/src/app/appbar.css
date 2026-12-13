@@ -1,0 +1,328 @@
+/* The panel's header, as the islands menu draws it in its Panel layout (loader/ui/src/islands/
+   screen.cpp panel_nav). In design px from the panel's padding edge:
+     - the row is 46 tall; everything in it is centred 26 down (the band, 40 tall, sits at 6 .. 46)
+     - the user block at the left end: a 32 px accent disc, its name 13 medium, a line 11.5 regular
+     - the band: the nav skin on the dark band pill, 4 px round its tabs, 34 px lead for the emblem
+       (24 wide, centred 23 in); tabs 32 tall, 13 px either side, a 15 px glyph 7 px before the
+       label, 2 px apart; the picked one a pane of glass (white 15 %, its edge white 22 %)
+     - from the right end: 32 px round buttons 40 apart, raised fill, label glyph; hover lifts both */
+
+.menu-head {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+    height: 46px;
+    padding-top: 6px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
+}
+.menu-head-start {
+    justify-self: start;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+}
+.menu-head-end {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* The band ----------------------------------------------------------------- */
+
+.menu-band {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 40px;
+    padding: 4px 4px 4px 38px;
+    box-sizing: border-box;
+    border-radius: var(--r-band);
+    /* band_fill: the dark band under the skin, which NavSkinCanvas paints 1 px inside the edge. */
+    background: #0e0e0f;
+    box-shadow: inset 0 0 0 1px var(--line-soft), var(--shadow-island);
+}
+/* No skin: the plain raised surface (band_fill). */
+.menu-band--plain {
+    background: var(--raised);
+}
+.menu-band-skin {
+    position: absolute;
+    inset: 1px;
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
+    border-radius: var(--r-band);
+    pointer-events: none;
+}
+/* The emblem and the tabs over the skin (a flex item stacks by z-index without being positioned). */
+.menu-band > :not(.menu-band-skin) {
+    z-index: 1;
+}
+.menu-band-brand {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    pointer-events: none;
+}
+.brand-emblem {
+    display: block;
+}
+
+/* Round buttons (bell, save) ----------------------------------------------- */
+
+.round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: var(--ink-2);
+    background: var(--raised);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color var(--t-fast), background var(--t-fast);
+}
+.round:hover:not(:disabled),
+.round.open {
+    color: var(--ink);
+    background: var(--hover);
+}
+.round.lit {
+    color: var(--on-accent);
+    background: var(--accent);
+}
+.round:disabled {
+    color: var(--ink-4);
+    cursor: default;
+}
+
+.appbar-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* The target, drawn as the menu's user block ------------------------------ */
+
+.target-switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+.target-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    height: 32px;
+    padding: 0;
+    color: var(--ink-2);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+}
+/* The badge: a soft disc of the accent (raised mixed 22 % toward it), a fine ring of it. */
+.target-disc {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    box-sizing: border-box;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--raised) 78%, var(--accent));
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border-radius: 50%;
+    transition: background var(--t-fast), border-color var(--t-fast);
+}
+.target-btn:hover .target-disc,
+.target-btn.open .target-disc {
+    background: color-mix(in srgb, var(--raised) 72%, var(--accent));
+    border-color: color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.target-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+}
+.target-btn-label {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 15px;
+    color: var(--ink-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color var(--t-fast);
+}
+.target-btn:hover .target-btn-label,
+.target-btn.open .target-btn-label {
+    color: var(--ink);
+}
+.target-btn-sub {
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 14px;
+    color: var(--ink-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The target's popup: an islands popup (card, edge, 12 px corners), rows 6 px in. */
+.target-pop {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 300;
+    width: 300px;
+    padding: 6px;
+    box-sizing: border-box;
+    background: var(--island);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-popup);
+    box-shadow: var(--shadow-popover);
+    animation: pop-in 0.15s var(--ease);
+}
+.target-pop-head {
+    padding: 6px 6px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+}
+.target-pop-sep {
+    height: 1px;
+    margin: 4px 6px;
+    background: var(--line-soft);
+}
+.target-pop-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+    border-radius: 6px;
+    color: var(--ink-2);
+}
+.target-pop-row.active {
+    color: var(--ink);
+}
+.target-pop-row > button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+}
+.target-pop-pick {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 6px;
+    text-align: left;
+    border-radius: 6px;
+}
+.target-pop-pick:hover {
+    background: var(--hover);
+    color: var(--ink);
+}
+.target-pop > button.target-pop-row {
+    text-align: left;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px 6px;
+}
+.target-pop > button.target-pop-row:hover {
+    background: var(--hover);
+    color: var(--ink);
+}
+.target-pop-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+.target-pop-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: inherit;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.target-pop-sub {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.target-pop-check {
+    color: var(--accent);
+    padding-right: 4px;
+}
+.target-pop-forget {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--ink-3);
+    border-radius: 6px;
+}
+.target-pop-forget:hover {
+    color: var(--danger);
+    background: var(--hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .target-pop,
+    .target-disc,
+    .round {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* Narrow: the user block keeps its disc, the band scrolls, back / forward fold into the keys. */
+@media (max-width: 760px) {
+    .menu-head {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        column-gap: 8px;
+    }
+    .target-text,
+    .round--nav {
+        display: none;
+    }
+    .menu-band {
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .menu-band::-webkit-scrollbar {
+        display: none;
+    }
+    .menu-head-end {
+        gap: 4px;
+    }
+}

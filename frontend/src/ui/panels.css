@@ -1,0 +1,167 @@
+/* Shared panel vocabulary: the framed panel, its head, the body region that hosts a
+   list/editor with status overlays layered on top, and the list/row primitives. Uses the
+   design tokens from index.css. Per-view layout (pane sizing, the workspace grid) and
+   view-specific controls live in each view's own stylesheet.
+
+   Panels sit inside a view's group card, so they take the islands group's inside rather than a
+   frame of their own: no fill or rim, the title row as a group's (14 semibold bright, 16 in), a
+   rule in the edge colour between neighbouring panels. Buttons in the head are islands pills. */
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    background: transparent;
+    box-shadow: none;
+}
+.panel + .panel {
+    border-left: 1px solid var(--line-soft);
+}
+
+.panel-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 39px;
+    padding: 5px 12px 0 16px;
+    box-sizing: border-box;
+    background: transparent;
+    font-family: var(--sans);
+    flex: 0 0 auto;
+}
+
+.panel-head h2 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+    margin: 0;
+}
+
+.panel-head .meta {
+    flex: 1 1 auto;
+    font-size: 12.3px;
+    color: var(--ink-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.panel-head .meta .warn {
+    color: var(--warn);
+}
+
+.panel-head button {
+    flex: 0 0 auto;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--ink-2);
+    background: var(--raised);
+    border: none;
+    border-radius: var(--r-pill);
+    height: 26px;
+    padding: 0 12px;
+    transition: background var(--t-fast), color var(--t-fast);
+}
+.panel-head button:hover {
+    color: var(--ink-2);
+    background: var(--hover);
+}
+.panel-head button:disabled {
+    color: var(--ink-4);
+    background: var(--raised);
+    cursor: default;
+}
+
+/* Body region whose children (a list / an editor host) fill it, with status messages
+   layered on top as overlays. Position context for `.overlay`. */
+.panel-body {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+}
+
+.panel-status {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-3);
+}
+.panel-status.error {
+    color: var(--danger);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--island);
+    text-align: center;
+}
+
+/* Lists + rows ------------------------------------------------------------ */
+
+.list {
+    overflow: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* A list row (rows.cpp list): lit in the raised fill when picked or under the mouse, 8 px corners,
+   6 px in from the card's sides; the picked one's text bright. Data stays in the mono face. */
+.row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 6px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.4;
+    border: none;
+    border-radius: var(--r-field);
+    cursor: pointer;
+    color: var(--ink-2);
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+.row:hover {
+    background: var(--raised);
+}
+.row.selected {
+    background: var(--raised);
+    color: var(--ink);
+}
+
+.row .addr {
+    color: var(--accent);
+}
+.row .grow {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.row .dim {
+    color: var(--ink-3);
+    flex: 0 0 auto;
+}
+.row .method {
+    opacity: 0.85;
+}
+.row .mod {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
